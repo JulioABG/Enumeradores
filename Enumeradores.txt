@@ -1,0 +1,264 @@
+enum class EstadosBebes {
+    despierto,
+    llorando,
+    dormido,
+    comiendo,
+    cagado_y_miado,
+    viendo_paw_patrol,
+    tieso,
+    haciendo_berrinche,
+    jugando_con_la_comida,
+    gateando,
+    riendo,
+    escondiendo_cosas
+}
+
+enum class EstadosNinos {
+    jugando_videojuegos,
+    haciendo_tarea,
+    pidiendo_dinero,
+    viendo_youtube,
+    comiendo_chucherias,
+    renegando,
+    ayudando_en_casa
+}
+
+class Bebe(
+    var nombre: String,
+    var hambre: Int,
+    var pañal_lleno: Int,
+    var sueño: Int,
+    var energia: Int = 100,
+    var estado: EstadosBebes = EstadosBebes.despierto
+) {
+    
+    fun alimentar() {
+        estado = EstadosBebes.comiendo
+    }
+    
+    fun dormir() {
+        if ((estado == EstadosBebes.despierto || estado == EstadosBebes.comiendo) && sueño > 49) {
+            sueño = 0
+            estado = EstadosBebes.dormido
+        }
+    }
+    
+    fun despertar() {
+        if (estado == EstadosBebes.dormido) {
+            estado = EstadosBebes.despierto
+        }
+    }
+    
+    fun despertar_con_agua() {
+        if (estado == EstadosBebes.dormido) {
+            estado = EstadosBebes.tieso
+        }
+    }
+    
+    fun hacer_burrito_con_manta() {
+        if (estado == EstadosBebes.despierto && energia > 30) {
+            estado = EstadosBebes.riendo
+        }
+    }
+    
+    fun jugar_a_esconder_llaves() {
+        if (estado == EstadosBebes.despierto && energia > 25) {
+            estado = EstadosBebes.escondiendo_cosas
+        }
+    }
+    
+    fun probar_comida_nueva() {
+        if (estado == EstadosBebes.comiendo) {
+            estado = EstadosBebes.jugando_con_la_comida
+        }
+    }
+    
+    fun gatear_hacia_peligro() {
+        if (estado == EstadosBebes.despierto && energia > 40) {
+            estado = EstadosBebes.gateando
+        }
+    }
+    
+    fun berrinche_por_todo() {
+        if (estado == EstadosBebes.despierto && hambre > 60) {
+            estado = EstadosBebes.haciendo_berrinche
+        }
+    }
+    
+    fun actualizar_estado() {
+        when(estado) {
+            EstadosBebes.despierto -> {
+                sueño += 5
+                hambre += 5
+                pañal_lleno += 3
+                energia = maxOf(0, energia - 2)
+            }
+            
+            EstadosBebes.comiendo -> {
+                hambre -= 40
+                energia += 10
+            }
+            
+            EstadosBebes.dormido -> {
+                sueño = maxOf(0, sueño - 10)
+                energia += 15
+            }
+            
+            else -> {
+            }
+        }
+    }
+    
+    fun picar_con_un_palo(): String {
+        return estado_actual()
+    }
+    
+    fun estado_actual(): String {
+        when(estado) {
+            EstadosBebes.despierto -> {
+                return "El bebe esta despierto"
+            }
+            EstadosBebes.tieso ->  {
+                return "Estoy muerto"
+            }
+            EstadosBebes.dormido ->  {
+                return "Esta dormido"
+            }
+            EstadosBebes.comiendo -> {
+                return "Estoy alimentadome para ser grande y fuerte"
+            }
+            EstadosBebes.haciendo_berrinche -> {
+                return "Estoy causando un escandalo"
+            }
+            EstadosBebes.jugando_con_la_comida -> {
+                return "Estoy lanzando el pure al techo"
+            }
+            EstadosBebes.gateando -> {
+                return "Estoy explorando la casa"
+            }
+            EstadosBebes.riendo -> {
+                return "Estoy divirtiendome"
+            }
+            EstadosBebes.escondiendo_cosas -> {
+                return "Escondi las llaves del auto"
+            }
+            else -> {
+                return "No identifico el estado"
+            }
+        }
+    }
+}
+
+
+class Niño(
+    var nombre: String,
+    var energia: Int = 100,
+    var dinero: Int = 0,
+    var tarea_hecha: Boolean = false,
+    var estado: EstadosNinos = EstadosNinos.jugando_videojuegos
+) {
+    
+    fun jugar_videojuegos() {
+        estado = EstadosNinos.jugando_videojuegos
+        energia -= 20
+    }
+    
+    fun pedir_dinero() {
+        estado = EstadosNinos.pidiendo_dinero
+        dinero = 0
+    }
+    
+    fun hacer_tarea() {
+        if (!tarea_hecha) {
+            estado = EstadosNinos.haciendo_tarea
+            energia -= 30
+            tarea_hecha = true
+        }
+    }
+    
+    fun ver_youtube() {
+        estado = EstadosNinos.viendo_youtube
+        energia -= 15
+    }
+    
+    fun comer_chucherias() {
+        estado = EstadosNinos.comiendo_chucherias
+        energia += 40
+    }
+    
+    fun discutir_con_padres() {
+        estado = EstadosNinos.renegando
+    }
+    
+    fun ayudar_en_casa() {
+        estado = EstadosNinos.ayudando_en_casa
+        energia -= 25
+    }
+    
+    fun estado_actual(): String {
+        when(estado) {
+            EstadosNinos.jugando_videojuegos -> {
+                return "Termine mi tarea, puedo jugar videojuegos"
+            }
+            EstadosNinos.haciendo_tarea -> {
+                return "Estoy haciendo mi tarea de mate"
+            }
+            EstadosNinos.pidiendo_dinero -> {
+                return "Estoy pidiendo para un dulce"
+            }
+            EstadosNinos.viendo_youtube -> {
+                return "Viendo la velada"
+            }
+            EstadosNinos.comiendo_chucherias -> {
+                return "Estoy comiendo un pelon"
+            }
+            EstadosNinos.renegando -> {
+                return "Estoy enojado"
+            }
+            EstadosNinos.ayudando_en_casa -> {
+                return "Quiero ayudar a mama"
+            }
+            else -> {
+                return "No identifico el estado"
+            }
+        }
+    }
+}
+
+fun main() {
+    val JackieShieras = Bebe("Jackie Shieras", 50, 10, 70)
+    
+    JackieShieras.actualizar_estado()
+    println("El estado del bebe es: ${JackieShieras.estado_actual()}")
+    
+    JackieShieras.alimentar()
+    println("El estado del bebe es: ${JackieShieras.estado_actual()}")
+    
+    JackieShieras.probar_comida_nueva()
+    println("El estado del bebe es: ${JackieShieras.estado_actual()}")
+    
+    JackieShieras.gatear_hacia_peligro()
+    println("El estado del bebe es: ${JackieShieras.estado_actual()}")
+    
+    JackieShieras.hacer_burrito_con_manta()
+    println("El estado del bebe es: ${JackieShieras.estado_actual()}")
+    
+    val Tito = Niño("Tito", energia = 80, dinero = 0) 
+    
+    Tito.jugar_videojuegos()
+    println("El estado del niño es: ${Tito.estado_actual()}")
+    
+    Tito.pedir_dinero()
+    println("El estado del niño es: ${Tito.estado_actual()}")
+    
+    Tito.discutir_con_padres()
+    println("El estado del niño es: ${Tito.estado_actual()}")
+    
+    Tito.ayudar_en_casa()
+    println("El estado del niño es: ${Tito.estado_actual()}")
+    
+    Tito.comer_chucherias()
+    println("El estado del niño es: ${Tito.estado_actual()}")
+    
+    
+}
